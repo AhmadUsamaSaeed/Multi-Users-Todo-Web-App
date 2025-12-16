@@ -67,12 +67,12 @@
             <span>{{ task.title }}</span>
 
             <div>
-    <form method="POST" action="{% url 'delete_task' task.id %}" class="d-inline">
+    <form method="POST" action="{% url 'delete' task.id %}" class="d-inline">
         {% csrf_token %}
         <button class="btn btn-sm btn-danger">Delete</button>
     </form>
 
-    <a href="{% url 'update_task' task.id %}" class="btn btn-sm btn-warning">Edit</a>
+    <a href="{% url 'update' task.id %}" class="btn btn-sm btn-warning">Edit</a>
 </div>
 
         </div>

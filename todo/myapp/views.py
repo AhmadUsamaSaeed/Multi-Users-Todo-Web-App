@@ -1,10 +1,13 @@
-from django.shortcuts import render, redirect,  get_object_or_404
-from .models import Todo
+from django.shortcuts import render, redirect, get_object_or_404
+
+from .models import Todo, Task
 from django.contrib import messages
-from .models import Task
-from django.contrib.auth import logout
+from django.contrib.auth import logout as auth_logout
+
 # Create your views here.
-def index(request):
+
+# This function handles the signup (registration) logic.
+def signup(request):
     if request.method == "POST":
         name = request.POST.get('name')
         email = request.POST.get('email')
@@ -18,10 +21,11 @@ def index(request):
         messages.success(request, 'Account created successfully! Please login.')
         return redirect('login')
     
-    return render(request, 'myapp/index.html')
+    return render(request, 'signup.html')
 
 
-def login_view(request):
+# This function handles the login (registration) logic.
+def login(request):
     if request.method == "POST":
         email = request.POST.get('email')
         password = request.POST.get('password')
@@ -32,9 +36,11 @@ def login_view(request):
             return redirect('home')
         except Todo.DoesNotExist:
             messages.error(request, 'Invalid email or password!')
-            return render(request, 'myapp/login.html')
+            return render(request, 'login.html')
 
-    return render(request, 'myapp/login.html')
+    return render(request, 'login.html')
+
+
 
 # Home page view (after login)
 def home(request):
@@ -43,23 +49,24 @@ def home(request):
         Task.objects.create(title=task_title)
         return redirect('home')
      tasks = Task.objects.all()
-     return render(request, 'myapp/home.html', {'tasks': tasks})
+     return render(request, 'home.html', {'tasks': tasks})
 
 
-def delete_task(request, id):
+
+def delete(request, id):
     task = get_object_or_404(Task, id=id)
     task.delete()
     return redirect('home')
 
 
 
-def logout_view(request):
-    logout(request)
+def logout(request):
+    auth_logout(request)
     return redirect('login')
 
 
 
-def update_task(request, id):
+def update(request, id):
     task = get_object_or_404(Task, id=id)
 
     if request.method == "POST":
@@ -67,4 +74,5 @@ def update_task(request, id):
         task.save()
         return redirect('home')
 
-    return render(request, 'myapp/update_task.html', {'task': task})
+    return render(request, 'update.html', {'task': task})
+
